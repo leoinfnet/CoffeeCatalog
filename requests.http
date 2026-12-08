@@ -1,0 +1,74 @@
+@baseUrl = http://localhost:8080
+
+### 1. Listar todos os cafés
+GET {{baseUrl}}/cafes
+Accept: application/json
+
+###
+
+### 2. Cadastrar um café
+POST {{baseUrl}}/cafes
+Content-Type: application/json
+
+{
+  "nome": "Geisha da Mantiqueira",
+  "produtor": "Fazenda Primavera",
+  "origem": "Mantiqueira de Minas",
+  "torra": "Clara",
+  "notasSensoriais": "Jasmim, pêssego e mel",
+  "pontuacao": 90.0,
+  "preco": 68.90,
+  "disponivel": true
+}
+
+###
+
+### 3. Consultar um café por ID
+GET {{baseUrl}}/cafes/1
+Accept: application/json
+
+###
+
+### 4. Consultar um ID inexistente
+GET {{baseUrl}}/cafes/999
+Accept: application/json
+
+###
+
+### 5. Atualizar um café
+PUT {{baseUrl}}/cafes/2
+Content-Type: application/json
+
+{
+  "nome": "Catuaí Vermelho Reserva",
+  "produtor": "Sítio Boa Vista",
+  "origem": "Sul de Minas",
+  "torra": "Média-clara",
+  "notasSensoriais": "Mel, frutas amarelas e baunilha",
+  "pontuacao": 87.5,
+  "preco": 49.90,
+  "disponivel": true
+}
+
+###
+
+### 6. Pesquisar parcialmente pelo nome
+GET {{baseUrl}}/cafes/busca?nome=bourbon
+Accept: application/json
+
+###
+
+### 7. Pesquisar um café inexistente
+GET {{baseUrl}}/cafes/busca?nome=inexistente
+Accept: application/json
+
+###
+
+### 8. Excluir um café
+DELETE {{baseUrl}}/cafes/3
+
+###
+
+### 9. Consultar o café excluído
+GET {{baseUrl}}/cafes/3
+Accept: application/json
