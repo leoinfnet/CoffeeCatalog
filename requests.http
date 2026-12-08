@@ -65,7 +65,7 @@ Accept: application/json
 ###
 
 ### 8. Excluir um café
-DELETE {{baseUrl}}/cafes/3
+DELETE {{baseUrl}}/cafes/30
 
 ###
 

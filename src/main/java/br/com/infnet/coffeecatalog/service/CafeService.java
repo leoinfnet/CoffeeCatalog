@@ -1,19 +1,24 @@
 package br.com.infnet.coffeecatalog.service;
 
 import br.com.infnet.coffeecatalog.model.Cafe;
+import br.com.infnet.coffeecatalog.repository.CafeRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CafeService {
+    private final CafeRepository cafeRepository;
 
     private final List<Cafe> cafes = new ArrayList<>();
     private Long proximoId = 1L;
 
-    public CafeService() {
+    public CafeService(CafeRepository cafeRepository) {
+        this.cafeRepository = cafeRepository;
         cadastrar(new Cafe(null, "Bourbon Amarelo", "Fazenda Horizonte", "Cerrado Mineiro",
                 "Média", "Chocolate ao leite, caramelo e castanhas", 86.5,
                 new BigDecimal("42.90"), true));
@@ -32,23 +37,19 @@ public class CafeService {
     }
 
     public Cafe cadastrar(Cafe cafe) {
-        cafe.setId(proximoId);
-        proximoId++;
-        cafes.add(cafe);
+        cafe.setId(null);
+        cafeRepository.save(cafe);
         return cafe;
     }
 
     public List<Cafe> listarTodos() {
-        return cafes;
+        return cafeRepository.findAll();
     }
 
     public Cafe buscarPorId(Long id) {
-        for (Cafe cafe : cafes) {
-            if (cafe.getId().equals(id)) {
-                return cafe;
-            }
-        }
-        return null;
+        return cafeRepository.findById(id).orElse(null);
+        //[EMPTY,CAFE]
+        //Optional
     }
 
     public Cafe atualizar(Long id, Cafe cafeAtualizado) {
@@ -61,27 +62,19 @@ public class CafeService {
             }
         }
         return null;
+        //TODO PARA FAZER CASA!
     }
 
     public boolean excluir(Long id) {
-        for (Cafe cafe : cafes) {
-            if (cafe.getId().equals(id)) {
-                cafes.remove(cafe);
-                return true;
-            }
-        }
-        return false;
+        boolean exists = cafeRepository.existsById(id);
+        if(!exists) {return false;}
+        cafeRepository.deleteById(id);
+        return true;
+
     }
 
     public List<Cafe> buscarPorNome(String nome) {
-        List<Cafe> cafesEncontrados = new ArrayList<>();
+        return cafeRepository.findByNomeAndDisponivel(nome,true);
 
-        for (Cafe cafe : cafes) {
-            if (cafe.getNome().toLowerCase().contains(nome.toLowerCase())) {
-                cafesEncontrados.add(cafe);
-            }
-        }
-
-        return cafesEncontrados;
     }
 }
